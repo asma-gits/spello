@@ -1,0 +1,66 @@
+package com.example.spellowordgame.ui.theme
+
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
+import com.example.spellowordgame.ui.theme.BrightGreen
+import com.example.spellowordgame.ui.theme.DarkNavy
+import com.example.spellowordgame.ui.theme.LightNavy
+import com.example.spellowordgame.ui.theme.OnSurfaceLight
+import com.example.spellowordgame.ui.theme.ErrorRed
+import com.example.spellowordgame.ui.theme.Typography
+import com.example.spellowordgame.ui.theme.Shapes
+
+private val DarkColorScheme = darkColorScheme(
+    primary = BrightGreen,
+    secondary = BrightGreen,
+    tertiary = BrightGreen,
+    background = DarkNavy,
+    surface = DarkNavy,
+    surfaceVariant = LightNavy,
+    onPrimary = DarkNavy,
+    onSurface = OnSurfaceLight,
+    error = ErrorRed
+)
+
+private val LightColorScheme = lightColorScheme(
+    primary = BrightGreen,
+    secondary = BrightGreen,
+    tertiary = BrightGreen,
+    background = DarkNavy,
+    surface = DarkNavy,
+    surfaceVariant = LightNavy,
+    onPrimary = DarkNavy,
+    onSurface = OnSurfaceLight,
+    error = ErrorRed
+)
+
+@Composable
+fun SpelloWordGameTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    // Dynamic color is available on Android 12+
+    dynamicColor: Boolean = true,
+    content: @Composable () -> Unit
+) {
+    val colorScheme = when {
+        dynamicColor && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S -> {
+            val context = LocalContext.current
+            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        }
+
+        darkTheme -> DarkColorScheme
+        else -> LightColorScheme
+    }
+
+    MaterialTheme(
+        colorScheme = colorScheme,
+        typography = Typography,
+        shapes = Shapes,
+        content = content
+    )
+}
